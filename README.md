@@ -209,8 +209,7 @@ curl -s localhost:8080/chat -H 'Content-Type: application/json' -H 'X-User-Id: u
 
 ## Deploying
 
-`deploy.yml` on merge to main: build the embedding index → build the image →
-deploy to Cloud Run with no traffic on a tagged revision → smoke test → shift
+`deploy.yml` is manual-only (Actions tab → deploy → Run workflow): build the embedding index → build the image →deploy to Cloud Run with no traffic on a tagged revision → smoke test → shift
 traffic. The service is deployed with `--no-allow-unauthenticated` and is meant
 to sit behind an API gateway that validates the customer's session and sets
 `X-User-Id`; the service itself trusts that header.
